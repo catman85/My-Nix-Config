@@ -7,6 +7,7 @@
     ../modules/shared-services.nix
     ../modules/l14/programs.nix
     ../modules/l14/services.nix
+    ../modules/gaming.nix
   ];
 
   networking.hostName = "l14"; # Define your hostname.
@@ -16,6 +17,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
   # the boot menu won’t show up at all unless you’re holding down the space bar during boot
   boot.loader.timeout = 0;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.extraModprobeConfig = ''
     options kvm ignore_msrs=1 report_ignored_msrs=0
   ''; # macOS KVM ignoring model specific registers

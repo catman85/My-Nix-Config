@@ -1,7 +1,7 @@
 { config, pkgs, inputs, ... }:
 
 let
-  claude-desktop-fhs = import ../../pkgs/claude-desktop-fhs.nix { inherit pkgs inputs; };
+  claude-desktop-fhs = import ../claude-desktop-fhs.nix { inherit pkgs inputs; };
 in
 
 {

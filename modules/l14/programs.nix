@@ -1,21 +1,11 @@
 { config, pkgs, inputs, ... }:
 
 let
-  claude-desktop-fhs = import ../../pkgs/claude-desktop-fhs.nix { inherit pkgs inputs; };
+  claude-desktop-fhs = import ../claude-desktop-fhs.nix { inherit pkgs inputs; };
 in
 
 {
   nixpkgs.config.allowUnfree = true;
-  
-  programs.steam = {
-    enable = true;
-    remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
-    dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
-  };
-
-  # GameMode is a daemon/lib combo for Linux that allows games to request a set of optimisations be temporarily applied to the host OS and/or a game process.
-  # type inside steam game properties gamemoderun %command%
-  programs.gamemode.enable = true;
 
   environment.systemPackages = with pkgs; [
     claude-desktop-fhs
