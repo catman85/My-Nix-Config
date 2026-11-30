@@ -40,6 +40,8 @@ in
       ];
       extraLibraries = gamingLibs;
     })
+
+    pkgs.discord
   ];
 
   # Needed for 32-bit games under Wine (Steam enables this too, but being explicit is harmless)
